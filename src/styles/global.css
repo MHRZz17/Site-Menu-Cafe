@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn";
+
+@theme {
+  --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
+  --color-cypress-950: #0e2420;
+  --color-cypress-900: #16302b;
+  --color-cypress-700: #2b5a4d;
+  --color-cypress-500: #5d8a7a;
+  --color-cypress-100: #dfe8e1;
+  --color-paper: #f4f5f0;
+  --color-saffron: #e0a526;
+  --color-saffron-dark: #a8760c;
+  --color-ink: #1b2a26;
+}
+
+html { font-size: 15px; scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+:focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

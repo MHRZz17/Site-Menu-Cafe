@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { menu, fa } from '../data/menu';
+import { icons } from '../data/icons';
+const year = new Date().toLocaleDateString('fa-IR', { year: 'numeric' });
+---
+<Layout>
+  <!-- هدر -->
+  <header class="bg-cypress-950 text-cypress-100">
+    <div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
+      <a href="#top" class="flex items-center gap-2.5">
+        <Logo class="size-9" />
+        <span class="text-base font-black text-white">سرو</span>
+      </a>
+      <nav aria-label="پیوندهای اصلی" class="flex items-center gap-4 text-xs font-medium sm:gap-6 sm:text-sm">
+        <a href="#cats" class="hover:text-saffron">منو</a>
+        <a href="#about" class="hover:text-saffron">درباره ما</a>
+        <a href="#contact" class="hover:text-saffron">تماس</a>
+        <span class="hidden rounded-full border border-saffron/50 px-3 py-1 text-xs text-saffron sm:inline">۸ صبح تا ۱۱ شب</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- معرفی -->
+  <section id="top" class="relative overflow-hidden bg-cypress-900 text-center text-white">
+    <svg class="pointer-events-none absolute -bottom-4 start-4 h-44 text-cypress-700/50 sm:h-60" viewBox="0 0 60 200" fill="currentColor" aria-hidden="true"><path d="M30 0c14 28 24 62 24 100 0 38-9 70-24 70S6 138 6 100C6 62 16 28 30 0z"/><rect x="28" y="165" width="4" height="35"/></svg>
+    <svg class="pointer-events-none absolute -bottom-4 end-4 h-44 text-cypress-700/50 sm:h-60" viewBox="0 0 60 200" fill="currentColor" aria-hidden="true"><path d="M30 0c14 28 24 62 24 100 0 38-9 70-24 70S6 138 6 100C6 62 16 28 30 0z"/><rect x="28" y="165" width="4" height="35"/></svg>
+    <div class="relative px-5 py-12 sm:py-16">
+      <h1 class="text-3xl font-black sm:text-4xl">کافه سرو</h1>
+      <p class="mx-auto mt-3 max-w-xs text-sm leading-7 text-cypress-100 sm:max-w-sm">قهوه‌ای که دم می‌کنیم، صبحانه‌ای که تازه می‌پزیم.</p>
+      <div class="mx-auto mt-5 flex w-40 items-center gap-2" aria-hidden="true"><span class="h-px flex-1 bg-saffron/60"></span><span class="size-1.5 rotate-45 bg-saffron"></span><span class="h-px flex-1 bg-saffron/60"></span></div>
+      <p class="mt-4 text-xs text-saffron">قیمت‌ها به تومان</p>
+    </div>
+  </section>
+
+  <!-- دسته‌بندی‌ها -->
+  <nav id="cats" aria-label="دسته‌بندی منو" class="sticky top-0 z-20 border-b border-cypress-100 bg-paper/95 backdrop-blur">
+    <ul class="no-scrollbar mx-auto flex max-w-4xl gap-1 overflow-x-auto px-3 py-2.5 sm:justify-center">
+      {menu.map((c) => (
+        <li class="shrink-0">
+          <a href={`#${c.id}`} data-cat={c.id} class="group flex w-[4.5rem] flex-col items-center gap-1.5 sm:w-20">
+            <span class="grid size-12 place-items-center overflow-hidden rounded-full bg-cypress-900 text-saffron ring-1 ring-cypress-900 ring-offset-2 ring-offset-paper transition group-[.active]:bg-saffron group-[.active]:text-cypress-950 group-[.active]:ring-saffron sm:size-14">
+              {c.image
+                ? <img src={c.image} alt="" class="size-full object-cover" />
+                : <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[c.id]} />}
+            </span>
+            <span class="text-center text-[11px] font-semibold leading-4 text-cypress-700 group-[.active]:text-cypress-950 sm:text-xs">{c.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <!-- منو -->
+  <main class="mx-auto max-w-4xl px-4 pb-16">
+    {menu.map((c) => (
+      <section id={c.id} class="pt-10">
+        <div class="flex items-center gap-3">
+          <span class="h-px flex-1 bg-cypress-900/15"></span>
+          <h2 class="flex items-center gap-2 text-lg font-extrabold text-cypress-900">
+            <svg class="size-5 text-saffron-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[c.id]} />
+            {c.title}
+          </h2>
+          <span class="h-px flex-1 bg-cypress-900/15"></span>
+        </div>
+        <ul class="mt-5 grid gap-x-10 gap-y-4 rounded-2xl border border-cypress-100 bg-white/70 p-5 md:grid-cols-2">
+          {c.items.map((i) => (
+            <li>
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-[15px] font-bold">{i.name}</h3>
+                {i.tag && <span class="rounded-full bg-saffron/20 px-2 py-px text-[10px] font-bold text-saffron-dark">{i.tag}</span>}
+                <span class="flex-1 self-end border-b border-dotted border-cypress-700/30 mb-1" aria-hidden="true"></span>
+                <span class="whitespace-nowrap text-sm font-extrabold text-saffron-dark">{fa(i.price)}</span>
+              </div>
+              <p class="mt-1 text-xs leading-6 text-cypress-500">{i.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+
+  <!-- درباره ما -->
+  <section id="about" class="border-t border-cypress-100 bg-white/60">
+    <div class="mx-auto max-w-2xl px-5 py-12 text-center">
+      <Logo class="mx-auto size-12" />
+      <h2 class="mt-4 text-lg font-extrabold text-cypress-900">درباره سرو</h2>
+      <p class="mt-3 text-sm leading-8 text-cypress-700">سرو جایی برای مکث است؛ با دانه‌های برشته‌شده هر هفته، شیرینی‌های خانگی و فضایی آرام برای کار، گفت‌وگو یا یک صبحانه دیرهنگام.</p>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer id="contact" class="bg-cypress-950 text-cypress-100">
+    <div class="mx-auto grid max-w-4xl gap-8 px-5 py-10 text-sm leading-7 sm:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2.5"><Logo class="size-9" /><span class="text-base font-black text-white">سرو</span></div>
+        <p class="mt-3 text-xs leading-7 text-cypress-100/70">قهوه تخصصی، صبحانه و دسر خانگی.</p>
+      </div>
+      <div>
+        <h3 class="mb-2 font-bold text-saffron">ساعت کاری</h3>
+        <p>شنبه تا چهارشنبه: ۸ تا ۲۳</p>
+        <p>پنجشنبه و جمعه: ۹ تا ۲۴</p>
+      </div>
+      <div>
+        <h3 class="mb-2 font-bold text-saffron">تماس با ما</h3>
+        <p>شهر شما، خیابان نمونه، پلاک ۱۲</p>
+        <p><a href="tel:+982112345678" class="hover:text-saffron" dir="ltr">۰۲۱ ۱۲۳۴ ۵۶۷۸</a></p>
+        <p><a href="https://instagram.com/sarvcafe" class="hover:text-saffron" dir="ltr" rel="noopener">@sarvcafe</a></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 px-5 py-4 text-center text-[11px] text-cypress-100/60">
+      © {year} کافه سرو. منوی نمایشی؛ سفارش آنلاین ندارد.
+    </div>
+  </footer>
+
+  <script>
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-cat]');
+    const bar = document.querySelector('#cats ul');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => {
+          const on = l.dataset.cat === e.target.id;
+          l.classList.toggle('active', on);
+          if (on && bar) {
+            const r = l.getBoundingClientRect(), b = bar.getBoundingClientRect();
+            bar.scrollBy({ left: r.left - b.left - b.width / 2 + r.width / 2, behavior: 'smooth' });
+          }
+        });
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    document.querySelectorAll('main section').forEach((s) => io.observe(s));
+  </script>
+</Layout>
